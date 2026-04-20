@@ -46,7 +46,6 @@ Para todos os CRUDs (Usuários e Clientes):
 Mesmo sem framework, espera-se uma organização profissional:
 
 - Uso de Composer apenas para Autoload (`PSR-4`) e eventuais bibliotecas auxiliares (ex: `Dotenv` ou `reCAPTCHA SDK`).
-
 - Separação de pastas: `public/`, `src/`, `views/`, `config/`.
 
 ### Bônus (Diferencial)
