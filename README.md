@@ -1,73 +1,107 @@
-# Teste Técnico: Desenvolvedor Full Stack (PHP)
+# Teste Tecnico - Desenvolvedor Full Stack PHP
 
-## Objetivo
-O objetivo deste desafio é avaliar sua capacidade de construir uma aplicação robusta do zero utilizando PHP Puro, sem o auxílio de frameworks (Laravel, Symfony, etc.). Analisaremos sua compreensão de arquitetura, segurança, manipulação de dados com PostgreSQL e organização de ambiente com Docker.
+Aplicacao web em PHP puro para autenticacao, usuarios e clientes, usando PostgreSQL e Docker.
 
-## Instruções Gerais
-Você deve implementar uma aplicação web para gerenciamento de clientes e usuários, garantindo a separação de responsabilidades (ex: MVC ou Pattern similar) e seguindo as boas práticas da PSR.
+## Tecnologias
 
-## Requisitos Funcionais
+- PHP 8.2
+- PostgreSQL 15
+- Nginx
+- TailwindCSS
+- Composer com autoload PSR-4
+- PDO
 
-### 1. Autenticação e Gestão de Usuários (ACL) Diferente dos clientes, os Usuários são quem acessam o sistema administrativo.
+## Como executar
 
-- CRUD de Usuários: Cadastro de administradores do sistema.
-- Roles (Papéis): Cada usuário deve ter um nível de acesso (Ex: Admin e Editor).
-- Admin: Pode criar, editar e excluir qualquer registro.
-- Editor: Pode apenas visualizar e editar, mas não excluir.
-- Login: Sistema de autenticação seguro (Session-based) com proteção contra ataques de força bruta.
-- Bloqueio: Usuários com status "Desativado" não podem realizar login.
+1. Crie um arquivo `.env` na raiz do projeto a partir de `.env.example`.
+2. Suba os containers:
 
-### 2. CRUD de Clientes
-- Campos: Nome, E-mail, CPF/CNPJ, Telefone, Data de Nascimento e Status (Ativo/Inativo).
-- Regra de Negócio: Um cliente é identificado de forma única pelo E-mail ou CPF/CNPJ.
-- Status: Se um cliente for "Desativado", ele deve permanecer na base, mas ser sinalizado visualmente na listagem.
-- Segurança: Implementação de Google reCAPTCHA no formulário de cadastro de clientes.
+```bash
+docker-compose up -d --build
+```
 
-### 3. Listagem e Interface
-Para todos os CRUDs (Usuários e Clientes):
+3. Acesse:
 
-- Paginação: Limite de 20 itens por página.
-- Filtros e Ordenação: Deve ser possível ordenar por qualquer coluna (asc/desc) e filtrar por nome ou status.
-- Validação: Validação de campos obrigatórios e formatos de dados (Server-side e Client-side).
+```text
+http://localhost:8080
+```
 
-## Requisitos Técnicos
+4. Para derrubar:
 
-### Tecnologia e Ambiente
-- Linguagem: PHP 8.x (Nativo/Puro).
-- Banco de Dados: PostgreSQL.
-- Frontend: HTML5, CSS3 e JavaScript (pode usar Bootstrap, Tailwind ou CSS/Sass puro).
-- Infraestrutura: Utilizar Docker para subir o ambiente (`PHP-FPM`, `Nginx/Apache` e `PostgreSQL`).
+```bash
+docker-compose down
+```
 
-### Banco de Dados
-- Como não há Migrations de framework, você deve fornecer um script SQL (`setup.sql` ou `init.sql`) para a criação das tabelas e inserção de um usuário administrador inicial (Seed).
-- O uso de PDO é obrigatório para evitar SQL Injection.
+## Variaveis de ambiente
 
-### Arquitetura Sugerida
-Mesmo sem framework, espera-se uma organização profissional:
+Exemplo em `.env.example`:
 
-- Uso de Composer apenas para Autoload (`PSR-4`) e eventuais bibliotecas auxiliares (ex: `Dotenv` ou `reCAPTCHA SDK`).
-- Separação de pastas: `public/`, `src/`, `views/`, `config/`.
+```env
+DB_HOST=db
+DB_DATABASE=app_db
+DB_USERNAME=app_user
+DB_PASSWORD=secret
+RECAPTCHA_SITE_KEY=your_site_key_here
+RECAPTCHA_SECRET_KEY=your_secret_key_here
+SESSION_TIMEOUT=1800
+```
 
-### Bônus (Diferencial)
-- API Rest JSON: Endpoints para os CRUDs operarem via AJAX.
-- Deleção em massa: Seleção de múltiplos itens via checkbox para exclusão.
-- Customização: Permitir que o usuário escolha a quantidade de itens por página (10, 20, 50).
-- Testes: Implementação de testes unitários com PHPUnit.
+## Credenciais padrao
 
-### O que será analisado
-- Organização do Código: Separação de lógica de negócio e apresentação.
-- Segurança: Tratamento de senhas (`password_hash`), proteção contra XSS e SQL Injection.
-- Domínio da Linguagem: Uso correto de tipos, classes e métodos do PHP.
-- Manipulação de Erros: Exibição amigável de erros e logs.
-- Docker: Facilidade para subir o projeto.
+```text
+Admin
+Email: admin@email.com
+Senha: 123456
 
-## Entrega
-1. Faça um fork deste repositório.
-2. Crie uma branch com o seu nome completo.
-3. O README.md deve conter as instruções de:
-    - Como buildar os containers Docker.
-    - Como configurar as credenciais do reCAPTCHA (arquivo `.env`).
-    - Credenciais padrão para o primeiro acesso ao sistema.
-4. Envie o Pull Request após finalizar.
+Editor
+Email: editor@email.com
+Senha: 123456
+```
 
-### Boa sorte!
+## O que esta implementado no basico
+
+- Login com sessao
+- Bloqueio de usuarios inativos
+- Rate limiting no login contra forca bruta
+- Expiracao de sessao por inatividade
+- CRUD de usuarios
+- CRUD de clientes
+- ACL com perfis Admin e Editor
+- Soft delete por status
+- Paginacao de 20 itens
+- Filtros por nome/email e status
+- Ordenacao por colunas principais
+- Validacao server-side
+- Protecao CSRF em formularios
+- Validacao de `id` como inteiro
+- Headers HTTP basicos de seguranca
+- Integracao com Google reCAPTCHA no cadastro de clientes
+- Docker com PHP-FPM, Nginx e PostgreSQL
+
+## Estrutura
+
+```text
+project/
+  config/
+  public/
+  src/
+  views/
+  sql/
+```
+
+## Banco de dados
+
+O script inicial esta em:
+
+```text
+project/sql/init.sql
+```
+
+Ele cria as tabelas e insere os usuarios iniciais.
+
+## Observacoes
+
+- O arquivo `.env` nao deve ser versionado. Use `.env.example` como base.
+- O reCAPTCHA precisa ser configurado com chaves validas do Google.
+- Para reCAPTCHA com checkbox, crie chaves do tipo `reCAPTCHA v2`.
+

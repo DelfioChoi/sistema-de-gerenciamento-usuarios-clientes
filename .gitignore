@@ -1,0 +1,6 @@
+/.env
+/project/.env
+/vendor/
+/project/vendor/
+/project/storage/*.json
+/project/storage/*.log
